@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Calculator ❤️</title>
+  <meta charset="UTF-8">
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to right, #ff6a88, #ff99ac);
+      color: white;
+      padding-top: 100px;
+    }
+
+    h1 {
+      font-size: 35px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #ff1744;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 24px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>❤️ Love Calculator ❤️</h1>
+
+  <input type="text" id="name1" placeholder="Your Name"><br>
+  <input type="text" id="name2" placeholder="Partner Name"><br>
+
+  <button onclick="calculateLove()">Check Love ❤️</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateLove() {
+      let name1 = document.getElementById("name1").value;
+      let name2 = document.getElementById("name2").value;
+
+      if (name1 === "" || name2 === "") {
+        document.getElementById("result").innerHTML = "⚠️ Please enter both names";
+        return;
+      }
+
+      // Random love percentage (50% to 100%)
+      let lovePercent = Math.floor(Math.random() * 51) + 50;
+
+      let emoji = "";
+
+      if (lovePercent > 80) {
+        emoji = "😍❤️🔥";
+      } else if (lovePercent > 60) {
+        emoji = "😊❤️";
+      } else {
+        emoji = "😅💔";
+      }
+
+      document.getElementById("result").innerHTML =
+        name1 + " ❤️ " + name2 + "<br><br>" +
+        "Love Percentage: " + lovePercent + "% " + emoji;
+    }
+  </script>
+
+</body>
+</html>
